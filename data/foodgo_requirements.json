@@ -1,0 +1,265 @@
+{
+  "project": {
+    "name": "FoodGo — Ứng dụng đặt đồ ăn trực tuyến",
+    "team": "8 người (1 PO, 2 BA, 2 Dev, 2 QA, 1 RE Lead)",
+    "sprint": "Scrum 2 tuần/sprint",
+    "tool": "GitHub Issues & Projects"
+  },
+  "milestones": [
+    {"title": "Sprint 1 — Đặt món", "description": "NEED-01 + FEAT-01, FEAT-02: tìm kiếm thực đơn, giỏ hàng, đặt món."},
+    {"title": "Sprint 2 — Giao hàng", "description": "NEED-02 + FEAT-03: theo dõi đơn hàng realtime trên bản đồ."},
+    {"title": "Sprint 3 — Hoàn thiện", "description": "FEAT-04: thông báo trạng thái đơn, đánh giá sau giao; tối ưu hiệu năng & UX."}
+  ],
+  "labels": [
+    {"name": "need", "color": "0B2E59", "description": "NEED — Mục tiêu nghiệp vụ (Epic)"},
+    {"name": "feature", "color": "0E8A16", "description": "FEAT — Tính năng sản phẩm"},
+    {"name": "use-case", "color": "1D76DB", "description": "UC — Ca sử dụng"},
+    {"name": "non-functional", "color": "F9D0C4", "description": "SUPL — Yêu cầu phi chức năng"},
+    {"name": "bug", "color": "D73A4A", "description": "Bug report"},
+    {"name": "change-request", "color": "B60205", "description": "CR — Yêu cầu thay đổi"},
+    {"name": "NEED-01", "color": "0B2E59", "description": "Đặt món nhanh, ít thao tác"},
+    {"name": "NEED-02", "color": "0B2E59", "description": "Giao hàng minh bạch, đúng hẹn"},
+    {"name": "P0-Critical", "color": "B60205", "description": "Must-have, blocker"},
+    {"name": "P1-High", "color": "D93F0B", "description": "Must-have / Should-have quan trọng"},
+    {"name": "P2-Medium", "color": "FBCA04", "description": "Should-have"},
+    {"name": "P3-Low", "color": "0E8A16", "description": "Could-have"},
+    {"name": "needs-analysis", "color": "5319E7", "description": "Cần BA phân tích"},
+    {"name": "ready-for-dev", "color": "006B75", "description": "Sẵn sàng cho Dev"},
+    {"name": "in-progress", "color": "FBCA04", "description": "Đang thực hiện"},
+    {"name": "blocked", "color": "D73A4A", "description": "Bị chặn"},
+    {"name": "FURPS-F", "color": "BFDADC", "description": "Functionality"},
+    {"name": "FURPS-U", "color": "BFDADC", "description": "Usability"},
+    {"name": "FURPS-R", "color": "BFDADC", "description": "Reliability"},
+    {"name": "FURPS-P", "color": "BFDADC", "description": "Performance"},
+    {"name": "FURPS-S", "color": "BFDADC", "description": "Supportability"}
+  ],
+  "requirements": [
+    {
+      "id": "NEED-01", "kind": "NEED", "template": "feature-request",
+      "title": "NEED-01: Đặt món nhanh, ít thao tác",
+      "labels": ["need", "NEED-01", "P0-Critical"], "milestone": "Sprint 1 — Đặt món",
+      "moscow": "Must-have", "kano": "Basic", "priority": "P0-Critical",
+      "stakeholders": ["Khách hàng", "Nhà hàng đối tác"],
+      "description": "Khách hàng mất trung bình 3–4 phút để đặt một đơn vì phải chuyển nhiều màn hình và nhập lại địa chỉ. Mục tiêu: rút ngắn thời gian đặt món xuống dưới 60 giây và giảm tỉ lệ bỏ giỏ hàng từ 35% xuống dưới 20%.",
+      "ac": [
+        "Thời gian trung bình từ mở app đến xác nhận đơn dưới 60 giây",
+        "Tỉ lệ bỏ giỏ hàng dưới 20%",
+        "Khách hàng hoàn tất đặt món trong tối đa 3 bước"
+      ]
+    },
+    {
+      "id": "NEED-02", "kind": "NEED", "template": "feature-request",
+      "title": "NEED-02: Giao hàng minh bạch, đúng hẹn",
+      "labels": ["need", "NEED-02", "P0-Critical"], "milestone": "Sprint 2 — Giao hàng",
+      "moscow": "Must-have", "kano": "Performance", "priority": "P0-Critical",
+      "stakeholders": ["Khách hàng", "Tài xế", "Nhà hàng đối tác"],
+      "description": "Khách hàng thường xuyên gọi tổng đài để hỏi đơn đang ở đâu và tỉ lệ hủy đơn do giao trễ đang ở mức 8%. Mục tiêu: khách theo dõi được đơn hàng theo thời gian thực và giảm tỉ lệ hủy do giao trễ xuống dưới 3%.",
+      "ac": [
+        "Khách hàng thấy vị trí tài xế cập nhật mỗi 5 giây trên bản đồ",
+        "Giảm tỉ lệ hủy đơn do giao trễ từ 8% xuống dưới 3%",
+        "Giảm 50% cuộc gọi hỏi tình trạng đơn lên tổng đài"
+      ]
+    },
+
+    {
+      "id": "FEAT-01", "kind": "FEAT", "template": "feature-request", "need_id": "NEED-01",
+      "title": "FEAT-01: Tìm kiếm & xem thực đơn theo nhà hàng",
+      "labels": ["feature", "NEED-01", "P0-Critical"], "milestone": "Sprint 1 — Đặt món",
+      "moscow": "Must-have", "kano": "Basic", "priority": "P0-Critical",
+      "stakeholders": ["Khách hàng (primary)", "Nhà hàng đối tác"],
+      "description": "Cho phép khách hàng tìm món theo tên, theo nhà hàng hoặc danh mục, xem thực đơn kèm giá, hình ảnh và tình trạng còn món.",
+      "ac": [
+        "Tìm được món theo tên trong vòng 1 giây",
+        "Hiển thị thực đơn theo nhà hàng/danh mục kèm giá và tình trạng còn món",
+        "Bộ lọc theo khoảng giá, đánh giá và thời gian giao dự kiến"
+      ],
+      "related_uc": ["UC-DH-01"]
+    },
+    {
+      "id": "FEAT-02", "kind": "FEAT", "template": "feature-request", "need_id": "NEED-01",
+      "title": "FEAT-02: Giỏ hàng & đặt món một chạm",
+      "labels": ["feature", "NEED-01", "P0-Critical"], "milestone": "Sprint 1 — Đặt món",
+      "moscow": "Must-have", "kano": "Performance", "priority": "P0-Critical",
+      "stakeholders": ["Khách hàng (primary)"],
+      "description": "Giỏ hàng lưu món đã chọn, tự động tính phí giao hàng và cho phép đặt lại món yêu thích chỉ với một chạm.",
+      "ac": [
+        "Món được thêm vào giỏ mà không tải lại trang",
+        "Tự động tính tổng tiền, phí giao hàng và khuyến mãi",
+        "Đặt lại đơn cũ trong một chạm với địa chỉ đã lưu"
+      ],
+      "related_uc": ["UC-DH-02"]
+    },
+    {
+      "id": "FEAT-03", "kind": "FEAT", "template": "feature-request", "need_id": "NEED-02",
+      "title": "FEAT-03: Theo dõi đơn hàng realtime trên bản đồ",
+      "labels": ["feature", "NEED-02", "P0-Critical"], "milestone": "Sprint 2 — Giao hàng",
+      "moscow": "Must-have", "kano": "Performance", "priority": "P0-Critical",
+      "stakeholders": ["Khách hàng (primary)", "Tài xế"],
+      "description": "Hiển thị vị trí tài xế trên bản đồ theo thời gian thực cùng trạng thái đơn hàng và thời gian giao dự kiến.",
+      "ac": [
+        "Vị trí tài xế cập nhật mỗi 5 giây",
+        "Hiển thị trạng thái đơn: đã xác nhận, đang chuẩn bị, đang giao, đã giao",
+        "Thời gian giao dự kiến cập nhật theo vị trí thực tế"
+      ],
+      "related_uc": ["UC-DH-03"]
+    },
+    {
+      "id": "FEAT-04", "kind": "FEAT", "template": "feature-request", "need_id": "NEED-02",
+      "title": "FEAT-04: Thông báo trạng thái đơn & đánh giá sau giao",
+      "labels": ["feature", "NEED-02", "P2-Medium"], "milestone": "Sprint 3 — Hoàn thiện",
+      "moscow": "Should-have", "kano": "Delighter", "priority": "P2-Medium",
+      "stakeholders": ["Khách hàng", "Nhà hàng đối tác", "Tài xế"],
+      "description": "Gửi thông báo đẩy khi đơn đổi trạng thái và cho phép khách hàng đánh giá nhà hàng/tài xế sau khi giao.",
+      "ac": [
+        "Thông báo đẩy được gửi trong vòng 30 giây sau khi đơn đổi trạng thái",
+        "Khách hàng đánh giá được từ 1–5 sao kèm nhận xét sau khi đơn hoàn tất",
+        "Đánh giá hiển thị công khai trên trang nhà hàng sau khi kiểm duyệt"
+      ],
+      "related_uc": ["UC-DH-04", "UC-DH-05"]
+    },
+
+    {
+      "id": "UC-DH-01", "kind": "UC", "template": "user-story", "need_id": "NEED-01", "feat_id": "FEAT-01",
+      "title": "UC-DH-01: Khách hàng tìm món theo tên hoặc quán",
+      "labels": ["use-case", "NEED-01", "P0-Critical"], "milestone": "Sprint 1 — Đặt món",
+      "moscow": "Must-have", "kano": "Basic", "priority": "P0-Critical",
+      "stakeholders": ["Khách hàng"],
+      "user_story": "Là một khách hàng, tôi muốn tìm món theo tên hoặc theo quán, để tôi nhanh chóng tìm được món mình muốn.",
+      "description": "Khách hàng nhập từ khóa, hệ thống gợi ý món/quán phù hợp kèm giá, hình ảnh và thời gian giao dự kiến.",
+      "preconditions": ["Khách hàng đã mở ứng dụng (có thể chưa đăng nhập)"],
+      "postconditions": ["Danh sách kết quả phù hợp được hiển thị"],
+      "ac": [
+        "Kết quả tìm kiếm hiển thị trong vòng 1 giây",
+        "Tìm được theo tên món, tên quán và danh mục",
+        "Hiển thị giá, hình ảnh và thời gian giao dự kiến cho mỗi kết quả",
+        "Có bộ lọc theo khoảng giá và đánh giá"
+      ],
+      "main_flow": ["Khách hàng mở ô tìm kiếm", "Nhập từ khóa (vd: \"phở\")", "Hệ thống hiển thị gợi ý món/quán phù hợp", "Khách hàng chọn một kết quả để xem thực đơn"],
+      "exception_flow": ["Không tìm thấy kết quả: hiển thị thông báo và gợi ý món tương tự", "Mất kết nối: hiển thị kết quả đã lưu trong bộ nhớ đệm gần nhất"]
+    },
+    {
+      "id": "UC-DH-02", "kind": "UC", "template": "user-story", "need_id": "NEED-01", "feat_id": "FEAT-02",
+      "title": "UC-DH-02: Khách hàng thêm món vào giỏ và đặt hàng",
+      "labels": ["use-case", "NEED-01", "P0-Critical"], "milestone": "Sprint 1 — Đặt món",
+      "moscow": "Must-have", "kano": "Performance", "priority": "P0-Critical",
+      "stakeholders": ["Khách hàng", "Nhà hàng đối tác"],
+      "user_story": "Là một khách hàng, tôi muốn thêm món vào giỏ và xác nhận đặt hàng, để tôi nhận được món ăn mà không phải thao tác nhiều bước.",
+      "description": "Khách hàng thêm món, xem tổng tiền, chọn địa chỉ giao và xác nhận đặt hàng; hệ thống trừ tồn kho món và gửi đơn đến nhà hàng.",
+      "preconditions": ["Khách hàng đã chọn được ít nhất một món còn hàng"],
+      "postconditions": ["Đơn hàng được tạo với trạng thái \"Đã xác nhận\"", "Nhà hàng nhận được đơn", "Tồn kho món được cập nhật"],
+      "ac": [
+        "Thêm món vào giỏ mà không tải lại trang",
+        "Tổng tiền, phí giao hàng và khuyến mãi được tính tự động đúng",
+        "Đặt hàng thành công trong tối đa 3 bước",
+        "Đơn hàng được gửi tới nhà hàng trong vòng 5 giây"
+      ],
+      "main_flow": ["Khách hàng chọn món và nhấn \"Thêm vào giỏ\"", "Hệ thống cập nhật giỏ hàng và tổng tiền", "Khách hàng chọn địa chỉ giao và phương thức thanh toán", "Khách hàng nhấn \"Đặt hàng\"", "Hệ thống tạo đơn và gửi tới nhà hàng"],
+      "exception_flow": ["Món vừa hết hàng: thông báo và xóa món khỏi giỏ", "Thanh toán thất bại: giữ giỏ hàng và cho phép thử lại", "Nhà hàng đóng cửa: thông báo và gợi ý quán khác"]
+    },
+    {
+      "id": "UC-DH-03", "kind": "UC", "template": "user-story", "need_id": "NEED-02", "feat_id": "FEAT-03",
+      "title": "UC-DH-03: Khách hàng theo dõi tài xế trên bản đồ",
+      "labels": ["use-case", "NEED-02", "P0-Critical"], "milestone": "Sprint 2 — Giao hàng",
+      "moscow": "Must-have", "kano": "Performance", "priority": "P0-Critical",
+      "stakeholders": ["Khách hàng", "Tài xế"],
+      "user_story": "Là một khách hàng, tôi muốn thấy vị trí tài xế trên bản đồ, để tôi biết đơn hàng đang ở đâu và khi nào tới.",
+      "description": "Sau khi đơn được nhận giao, khách hàng xem bản đồ realtime với vị trí tài xế, trạng thái đơn và thời gian giao dự kiến.",
+      "preconditions": ["Đơn hàng đang ở trạng thái \"Đang giao\"", "Tài xế đã chia sẻ vị trí"],
+      "postconditions": ["Khách hàng thấy vị trí tài xế và thời gian giao dự kiến cập nhật"],
+      "ac": [
+        "Vị trí tài xế cập nhật mỗi 5 giây",
+        "Thời gian giao dự kiến được cập nhật theo vị trí thực tế",
+        "Thông báo khi tài xế còn cách điểm giao 500m",
+        "Khi đơn hoàn tất, vị trí tài xế không còn hiển thị"
+      ],
+      "main_flow": ["Khách hàng mở chi tiết đơn hàng", "Hệ thống hiển thị bản đồ với vị trí tài xế", "Vị trí và thời gian giao dự kiến được cập nhật liên tục"],
+      "exception_flow": ["Tài xế mất kết nối GPS: hiển thị vị trí cuối cùng kèm nhãn \"đang cập nhật\"", "Bản đồ không tải được: hiển thị trạng thái đơn và thời gian dự kiến dạng văn bản"]
+    },
+    {
+      "id": "UC-DH-04", "kind": "UC", "template": "user-story", "need_id": "NEED-02", "feat_id": "FEAT-04",
+      "title": "UC-DH-04: Khách hàng nhận thông báo trạng thái đơn",
+      "labels": ["use-case", "NEED-02", "P2-Medium"], "milestone": "Sprint 3 — Hoàn thiện",
+      "moscow": "Should-have", "kano": "Basic", "priority": "P2-Medium",
+      "stakeholders": ["Khách hàng"],
+      "user_story": "Là một khách hàng, tôi muốn nhận thông báo đẩy khi đơn đổi trạng thái, để tôi không phải liên tục mở ứng dụng kiểm tra.",
+      "description": "Hệ thống gửi push notification khi đơn chuyển sang các trạng thái: đã xác nhận, đang chuẩn bị, đang giao, đã giao.",
+      "preconditions": ["Khách hàng đã bật quyền nhận thông báo trên thiết bị"],
+      "postconditions": ["Thông báo được gửi và hiển thị trên thiết bị"],
+      "ac": [
+        "Thông báo được gửi trong vòng 30 giây sau khi đơn đổi trạng thái",
+        "Nội dung thông báo hiển thị đúng trạng thái và mã đơn",
+        "Khách hàng tắt/bật được từng loại thông báo",
+        "Không gửi trùng thông báo cho cùng một lần đổi trạng thái"
+      ],
+      "main_flow": ["Đơn hàng đổi trạng thái", "Hệ thống tạo nội dung thông báo", "Hệ thống gửi push notification tới thiết bị khách hàng"],
+      "exception_flow": ["Thiết bị từ chối nhận thông báo: lưu thông báo vào mục \"Thông báo trong ứng dụng\""]
+    },
+    {
+      "id": "UC-DH-05", "kind": "UC", "template": "user-story", "need_id": "NEED-02", "feat_id": "FEAT-04",
+      "title": "UC-DH-05: Khách hàng đánh giá đơn hàng sau khi giao",
+      "labels": ["use-case", "NEED-02", "P3-Low"], "milestone": "Sprint 3 — Hoàn thiện",
+      "moscow": "Could-have", "kano": "Delighter", "priority": "P3-Low",
+      "stakeholders": ["Khách hàng", "Nhà hàng đối tác", "Tài xế"],
+      "user_story": "Là một khách hàng, tôi muốn đánh giá nhà hàng và tài xế sau khi nhận hàng, để giúp cộng đồng chọn được quán tốt.",
+      "description": "Sau khi đơn ở trạng thái \"Đã giao\", khách hàng chấm 1–5 sao cho nhà hàng và tài xế, có thể kèm nhận xét và ảnh.",
+      "preconditions": ["Đơn hàng đã ở trạng thái \"Đã giao\"", "Khách hàng đã đăng nhập"],
+      "postconditions": ["Đánh giá được lưu và hiển thị sau khi kiểm duyệt", "Điểm đánh giá trung bình của nhà hàng được cập nhật"],
+      "ac": [
+        "Khách hàng chấm được 1–5 sao riêng cho nhà hàng và tài xế",
+        "Cho phép kèm nhận xét tối đa 500 ký tự",
+        "Đánh giá hiển thị sau khi được kiểm duyệt trong vòng 24 giờ",
+        "Mỗi đơn hàng chỉ được đánh giá một lần"
+      ],
+      "main_flow": ["Khách hàng nhận được thông báo mời đánh giá sau khi giao", "Khách hàng chọn số sao và nhập nhận xét", "Hệ thống lưu đánh giá và cập nhật điểm trung bình sau kiểm duyệt"],
+      "exception_flow": ["Đánh giá vi phạm tiêu chuẩn nội dung: ẩn đánh giá và thông báo cho khách hàng"]
+    },
+
+    {
+      "id": "SUPL-P-01", "kind": "SUPL", "template": "feature-request", "need_id": "NEED-01", "feat_id": "FEAT-01",
+      "title": "SUPL-P-01: Hiệu năng — tìm kiếm và bản đồ phản hồi ≤ 1 giây với 2.000 CCU",
+      "labels": ["non-functional", "NEED-01", "FURPS-P", "P1-High"], "milestone": "Sprint 3 — Hoàn thiện",
+      "moscow": "Should-have", "kano": "Performance", "priority": "P1-High", "furps": "P",
+      "stakeholders": ["Khách hàng"],
+      "description": "Tính năng tìm kiếm (FEAT-01) và bản đồ theo dõi đơn (FEAT-03) phải phản hồi trong ≤ 1 giây với tối đa 2.000 người dùng đồng thời vào giờ cao điểm (11:00–13:00, 18:00–20:00).",
+      "ac": [
+        "Thời gian phản hồi tìm kiếm trung bình ≤ 1 giây ở 2.000 CCU",
+        "Bản đồ cập nhật vị trí mỗi 5 giây không bị nghẽn ở 2.000 CCU",
+        "Tỉ lệ lỗi HTTP 5xx dưới 0,1% trong bài test tải"
+      ],
+      "related_uc": ["UC-DH-01", "UC-DH-03"], "related_feat": ["FEAT-01", "FEAT-03"],
+      "verify_note": "Chạy k6/JMeter với 2.000 virtual users trong 15 phút vào khung giờ mô phỏng cao điểm; đo p95 cho API tìm kiếm và API vị trí."
+    },
+    {
+      "id": "SUPL-R-01", "kind": "SUPL", "template": "feature-request", "need_id": "NEED-02", "feat_id": "FEAT-03",
+      "title": "SUPL-R-01: Độ tin cậy — vị trí tài xế cập nhật mỗi 5 giây, chịu mất kết nối tạm thời",
+      "labels": ["non-functional", "NEED-02", "FURPS-R", "P1-High"], "milestone": "Sprint 2 — Giao hàng",
+      "moscow": "Should-have", "kano": "Basic", "priority": "P1-High", "furps": "R",
+      "stakeholders": ["Khách hàng", "Tài xế"],
+      "description": "Ứng dụng tài xế gửi vị trí mỗi 5 giây; khi mất kết nối tạm thời, vị trí được lưu đệm và đồng bộ lại khi có mạng; khách hàng luôn thấy vị trí mới nhất trong vòng 15 giây.",
+      "ac": [
+        "Vị trí tài xế được cập nhật trên bản đồ khách hàng trong vòng 15 giây kể cả khi mạng chập chờn",
+        "Tối đa 5 điểm vị trí gần nhất được lưu đệm khi offline và đồng bộ khi có mạng",
+        "Không mất dữ liệu đơn hàng khi ứng dụng tài xế bị đóng đột ngột",
+        "Uptime dịch vụ bản đồ ≥ 99,5% trong tháng"
+      ],
+      "related_uc": ["UC-DH-03"], "related_feat": ["FEAT-03"],
+      "verify_note": "Kiểm thử trên thiết bị thật: bật/tắt chế độ máy bay giữa chừng, kiểm tra điểm vị trí cuối cùng và thời gian đồng bộ."
+    },
+    {
+      "id": "SUPL-U-01", "kind": "SUPL", "template": "feature-request", "need_id": "NEED-01", "feat_id": "FEAT-02",
+      "title": "SUPL-U-01: Khả dụng — đặt món xong trong tối đa 3 bước, thao tác một tay trên mobile",
+      "labels": ["non-functional", "NEED-01", "FURPS-U", "P1-High"], "milestone": "Sprint 3 — Hoàn thiện",
+      "moscow": "Should-have", "kano": "Performance", "priority": "P1-High", "furps": "U",
+      "stakeholders": ["Khách hàng"],
+      "description": "Luồng tìm món → thêm vào giỏ → đặt hàng phải hoàn tất trong tối đa 3 bước trên màn hình điện thoại, thao tác được bằng một tay và đạt WCAG 2.1 AA.",
+      "ac": [
+        "Đặt được một đơn hàng mới trong tối đa 3 bước trên mobile",
+        "Các nút thao tác chính nằm trong vùng ngón cái với kích thước tối thiểu 44x44 px",
+        "Độ tương phản màu đạt WCAG 2.1 AA",
+        "Kiểm thử với 5 khách hàng: ≥ 80% hoàn thành đơn đầu tiên không cần hướng dẫn"
+      ],
+      "related_uc": ["UC-DH-01", "UC-DH-02"], "related_feat": ["FEAT-01", "FEAT-02"],
+      "verify_note": "Usability test 5 người dùng + kiểm tra tự động bằng axe DevTools trên màn hình 360x640."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+name: Check Traceability (FoodGo)
+
+# Chạy 09:00 sáng thứ Hai hằng tuần: phát hiện UC không liên kết FEAT,
+# FEAT không có UC con, SUPL thiếu liên kết UC/FEAT.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  check-gaps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kiểm tra traceability trên GitHub Issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/traceability_check.py --source gh --repo "$GITHUB_REPOSITORY" \
+            --out traceability-report.md --no-fail | tee -a "$GITHUB_STEP_SUMMARY"
+          GAPS=$(grep -c '^\- \[GAP\]' traceability-report.md || true)
+          echo "So GAP: $GAPS"
+          if [ "$GAPS" -gt 0 ]; then
+            echo "HAS_GAPS=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Lưu báo cáo
+        uses: actions/upload-artifact@v4
+        with:
+          name: foodgo-traceability-report
+          path: traceability-report.md
+
+      - name: Mở issue cảnh báo GAP (nếu có)
+        if: env.HAS_GAPS == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TITLE="[GAP] Báo cáo traceability FoodGo $(date -u +%Y-%m-%d)"
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq 'length')
+          if [ "$EXISTING" -gt 0 ]; then
+            echo "Đã có issue cảnh báo GAP đang mở — không tạo trùng."
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" \
+            --label "bug" --body-file traceability-report.md
