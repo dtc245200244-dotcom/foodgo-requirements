@@ -58,7 +58,7 @@ def ensure_milestones(repo: str, catalog: dict, dry: bool) -> None:
         for m in catalog["milestones"]:
             print(f"  [dry-run] milestone: {m['title']}")
         return
-    existing = {m["title"] for m in gh_json(["api", f"repos/{repo}/milestones?state=all", "--paginate"])}
+    existing = {m["title"] for m in gh_json(["gh", "api", f"repos/{repo}/milestones?state=all", "--paginate"])}
     for m in catalog["milestones"]:
         if m["title"] in existing:
             print(f"  (đã có) {m['title']}")
